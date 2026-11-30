@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RUET Residential Hall Application Form</title>
+</head>
+<body>
+
+    <h1>RUET Residential Hall Application Form</h1>
+    <p>Please fill out all required fields carefully before submitting your hall seat application.</p>
+    <form action="application-confirm.html" method="GET">
+
+        <!-- Hidden input for form version -->
+        <input type="hidden" name="form_version" value="1.0">
+
+        <!-- Section A -->
+        <fieldset>
+            <legend>A. Applicant Details</legend>
+
+            <p>
+                <label for="fullname">Full Name:</label><br>
+                <input type="text" id="fullname" name="fullname" placeholder="e.g. Tanvir Ahmed" required>
+            </p>
+
+            <p>
+                <label for="roll">Student Roll (7 digits):</label><br>
+                <input type="text" id="roll" name="roll" pattern="[0-9]{7}" maxlength="7" title="Please enter your 7-digit RUET roll number" placeholder="e.g. 2103045" required>
+            </p>
+
+            <p>
+                <label for="department">Department:</label><br>
+                <select id="department" name="department" required>
+                    <option value="">-- Select Department --</option>
+                    <option value="CSE">Computer Science &amp; Engineering (CSE)</option>
+                    <option value="EEE">Electrical &amp; Electronic Engineering (EEE)</option>
+                    <option value="ME">Mechanical Engineering (ME)</option>
+                    <option value="CE">Civil Engineering (CE)</option>
+                    <option value="ETE">Electronics &amp; Telecommunication Engineering (ETE)</option>
+                    <option value="IPE">Industrial &amp; Production Engineering (IPE)</option>
+                    <option value="GCE">Glass &amp; Ceramic Engineering (GCE)</option>
+                    <option value="URP">Urban &amp; Regional Planning (URP)</option>
+                    <option value="MTE">Mechatronics Engineering (MTE)</option>
+                    <option value="ARCH">Architecture (ARCH)</option>
+                    <option value="CFPE">Chemical &amp; Food Process Engineering (CFPE)</option>
+                    <option value="BECM">Building Engineering &amp; Construction Management (BECM)</option>
+                    <option value="MSE">Materials Science &amp; Engineering (MSE)</option>
+                    <option value="ECE">Electrical &amp; Computer Engineering (ECE)</option>
+                </select>
+            </p>
+
+            <p>
+                <label for="dob">Date of Birth:</label><br>
+                <input type="date" id="dob" name="dob" min="1995-01-01" max="2009-12-31" required>
+            </p>
+
+            <p>
+                <label for="mobile">Mobile Number:</label><br>
+                <input type="tel" id="mobile" name="mobile" pattern="01[3-9][0-9]{8}" maxlength="11" title="Enter a valid 11-digit Bangladeshi mobile number starting with 01" placeholder="017XXXXXXXX" required>
+            </p>
+
+            <p>
+                <label for="photo">Applicant Photo (JPG or PNG only):</label><br>
+                <input type="file" id="photo" name="photo" accept=".jpg,.jpeg,.png,image/jpeg,image/png" required>
+            </p>
+        </fieldset>
+
+        <br>
+
+        <!-- Section B -->
+        <fieldset>
+            <legend>B. Permanent Address</legend>
+
+            <p>
+                <label for="division">Division:</label><br>
+                <select id="division" name="division" required>
+                    <option value="">-- Select Division --</option>
+                    <option value="Barishal">Barishal</option>
+                    <option value="Chattogram">Chattogram</option>
+                    <option value="Dhaka">Dhaka</option>
+                    <option value="Khulna">Khulna</option>
+                    <option value="Mymensingh">Mymensingh</option>
+                    <option value="Rajshahi">Rajshahi</option>
+                    <option value="Rangpur">Rangpur</option>
+                    <option value="Sylhet">Sylhet</option>
+                </select>
+            </p>
+
+            <p>
+                <label for="address">Full Permanent Address (Max 250 characters):</label><br>
+                <textarea id="address" name="address" rows="4" cols="45" maxlength="250" placeholder="Village/Road, Post Office, Upazila, District" required></textarea>
+            </p>
+
+            <p>
+                <label for="distance">Distance from RUET (in km):</label><br>
+                <input type="number" id="distance" name="distance" min="0" max="1000" step="1" placeholder="e.g. 240" required>
+            </p>
+        </fieldset>
+
+        <br>
+
+        <!-- Section C -->
+        <fieldset>
+            <legend>C. Academic Results</legend>
+
+            <table border="1">
+                <caption>Applicant Academic Qualifications</caption>
+                <thead>
+                    <tr>
+                        <th>Examination</th>
+                        <th>Board / Institution</th>
+                        <th>Passing Year</th>
+                        <th>GPA / CGPA</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>SSC</td>
+                        <td><input type="text" name="ssc_board" aria-label="SSC Board or Institution" placeholder="e.g. Rajshahi" required></td>
+                        <td><input type="number" name="ssc_year" aria-label="SSC Passing Year" min="2015" max="2026" required></td>
+                        <td><input type="number" name="ssc_gpa" aria-label="SSC GPA" min="1.00" max="5.00" step="0.01" required></td>
+                    </tr>
+                    <tr>
+                        <td>HSC</td>
+                        <td><input type="text" name="hsc_board" aria-label="HSC Board or Institution" placeholder="e.g. Rajshahi" required></td>
+                        <td><input type="number" name="hsc_year" aria-label="HSC Passing Year" min="2017" max="2026" required></td>
+                        <td><input type="number" name="hsc_gpa" aria-label="HSC GPA" min="1.00" max="5.00" step="0.01" required></td>
+                    </tr>
+                    <tr>
+                        <td>B.Sc. (so far)</td>
+                        <td><input type="text" name="bsc_institution" aria-label="B.Sc. Institution" value="RUET" required></td>
+                        <td><input type="number" name="bsc_year" aria-label="B.Sc. Current or Passing Year" min="2020" max="2030" required></td>
+                        <td><input type="number" name="bsc_cgpa" aria-label="B.Sc. CGPA so far" min="0.00" max="4.00" step="0.01" required></td>
+                    </tr>
+                </tbody>
+            </table>
+        </fieldset>
+
+        <br>
+
+        <!-- Section D -->
+        <fieldset>
+            <legend>D. Hall Preference</legend>
+
+            <p>Preferred Hall (Choose one):</p>
+            <input type="radio" id="hall_shahidul" name="preferred_hall" value="Shahid Shahidul Islam Hall" required>
+            <label for="hall_shahidul">Shahid Shahidul Islam Hall</label><br>
+
+            <input type="radio" id="hall_abdul_hamid" name="preferred_hall" value="Shahid Abdul Hamid Hall">
+            <label for="hall_abdul_hamid">Shahid Abdul Hamid Hall</label><br>
+
+            <input type="radio" id="hall_tinshed" name="preferred_hall" value="Tin Shed Hall">
+            <label for="hall_tinshed">Tin Shed Hall</label><br>
+
+            <input type="radio" id="hall_zia" name="preferred_hall" value="Shahid President Ziaur Rahman Hall">
+            <label for="hall_zia">Shahid President Ziaur Rahman Hall</label><br>
+
+            <input type="radio" id="hall_selim" name="preferred_hall" value="Shahid Lieutenant Selim Hall">
+            <label for="hall_selim">Shahid Lieutenant Selim Hall</label><br>
+
+            <input type="radio" id="hall_hasina" name="preferred_hall" value="Deshratna Sheikh Hasina Hall">
+            <label for="hall_hasina">Deshratna Sheikh Hasina Hall</label><br>
+
+            <p>Facilities Needed (Select all that apply):</p>
+            <input type="checkbox" id="fac_wifi" name="facilities" value="Wi-Fi">
+            <label for="fac_wifi">High-Speed Wi-Fi</label><br>
+
+            <input type="checkbox" id="fac_reading" name="facilities" value="Reading Room">
+            <label for="fac_reading">24/7 Reading Room Access</label><br>
+
+            <input type="checkbox" id="fac_dining" name="facilities" value="Dining">
+            <label for="fac_dining">Hall Dining / Canteen</label><br>
+
+            <input type="checkbox" id="fac_gym" name="facilities" value="Gymnasium">
+            <label for="fac_gym">Indoor Games &amp; Gymnasium</label><br>
+
+            <p>
+                <label for="move_in">Preferred Move-in Date:</label><br>
+                <input type="date" id="move_in" name="move_in" min="2026-12-01" required>
+            </p>
+
+            <p>
+                <label for="reason">Reason for Applying (Minimum 20 characters):</label><br>
+                <textarea id="reason" name="reason" rows="5" cols="45" minlength="20" placeholder="Explain why you need a residential hall seat (e.g. distance from home, financial need)..." required></textarea>
+            </p>
+        </fieldset>
+
+        <br>
+
+        <!-- Declaration and Form Controls -->
+        <p>
+            <input type="checkbox" id="declaration" name="declaration" value="agreed" required>
+            <label for="declaration">I hereby declare that all the information provided above is true and accurate to the best of my knowledge.</label>
+        </p>
+
+        <p>
+            <button type="submit">Submit Application</button>
+            <button type="reset">Clear Form</button>
+        </p>
+
+    </form>
+
+</body>
+</html>
